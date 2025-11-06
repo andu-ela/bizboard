@@ -1,0 +1,153 @@
+﻿@removeTagHelper "Microsoft.AspNetCore.Mvc.TagHelpers.OptionTagHelper, Microsoft.AspNetCore.Mvc.TagHelpers"
+
+@{
+    ViewData["Title"] = "Sales Overview";
+}
+
+<div class="container mt-4">
+
+    <!-- Header -->
+    <div class="text-center mb-4">
+        <h2 class="fw-bold text-success"><i class="fas fa-cash-register"></i> Sales Overview</h2>
+        <p class="text-muted">Monitor your sales from POS, invoices, bank imports, and manual entries.</p>
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="row text-center mb-4">
+        <div class="col-md-4">
+            <div class="card shadow-sm border-success">
+                <div class="card-body">
+                    <h5 class="text-success">Cash (Today)</h5>
+                    <h3 id="cash-today">0.00 €</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow-sm border-primary">
+                <div class="card-body">
+                    <h5 class="text-primary">Card (Today)</h5>
+                    <h3 id="card-today">0.00 €</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow-sm border-dark">
+                <div class="card-body">
+                    <h5 class="text-dark">Total (Today)</h5>
+                    <h3 id="total-today">0.00 €</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Monthly + Yearly Totals -->
+    <div class="row text-center mb-5">
+        <div class="col-md-6">
+            <div class="card shadow-sm border-info">
+                <div class="card-body">
+                    <h5 class="text-info">Total (This Month)</h5>
+                    <h3 id="total-month">0.00 €</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card shadow-sm border-warning">
+                <div class="card-body">
+                    <h5 class="text-warning">Total (This Year)</h5>
+                    <h3 id="total-year">0.00 €</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="d-flex justify-content-end align-items-center mb-3">
+        <div class="d-flex">
+            <button class="btn btn-success"><i class="fas fa-plus"></i> Add Manual Sale</button>
+            <button class="btn btn-outline-secondary ms-2"><i class="fas fa-sync"></i> Sync From POS</button>
+            <button class="btn btn-outline-primary ms-2"><i class="fas fa-file-import"></i> Import Bank File</button>
+        </div>
+    </div>
+
+    <!-- Filter info -->
+    @if (!string.IsNullOrEmpty(ViewBag.SelectedSource))
+    {
+        <div class="alert alert-info py-2">
+            Showing results filtered by <strong>@ViewBag.SelectedSource</strong>.
+        </div>
+    }
+
+    <!-- 🟢 Filter by Source (placed right before the table) -->
+    <div class="mb-3">
+        <label for="sourceFilter" class="fw-semibold me-2">Filter by Source:</label>
+        <select id="sourceFilter" class="form-select form-select-sm d-inline-block w-auto">
+            <option value="">All Sources</option>
+            @foreach (var source in new[] { "POS", "Bank", "Manual", "Invoice" })
+            {
+                var selected = (ViewBag.SelectedSource == source) ? "selected" : "";
+                <option value="@source" @selected>@source</option>
+            }
+        </select>
+    </div>
+
+    <!-- Sales Table -->
+    <table class="table table-hover align-middle">
+        <thead class="table-success">
+            <tr>
+                <th>Date</th>
+                <th>Source</th>
+                <th>Amount</th>
+                <th>Payment Method</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null && Model.Any())
+            {
+                foreach (var sale in Model)
+                {
+                    <tr>
+                        <td>@sale.DateReceived.ToShortDateString()</td>
+                        <td>@sale.Source</td>
+                        <td>@sale.Amount.ToString("C")</td>
+                        <td>@sale.PaymentMethod</td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="4" class="text-center text-muted py-3">
+                        No sales records found.
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<!-- JavaScript -->
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const businessId = '@ViewBag.BusinessId';
+
+    // Fetch totals from backend
+    fetch(`/api/sales/totals/${businessId}`)
+        .then(res => res.json())
+        .then(data => {
+            document.getElementById("cash-today").textContent = data.today.cash.toFixed(2) + " €";
+            document.getElementById("card-today").textContent = data.today.card.toFixed(2) + " €";
+            document.getElementById("total-today").textContent = data.today.total.toFixed(2) + " €";
+            document.getElementById("total-month").textContent = data.month.total.toFixed(2) + " €";
+            document.getElementById("total-year").textContent = data.year.total.toFixed(2) + " €";
+        })
+        .catch(err => console.error("Error fetching totals:", err));
+
+    // ✅ Corrected Source Filter
+    document.getElementById('sourceFilter').addEventListener('change', function() {
+        const selected = this.value;
+        let url = `/Finlab/Sales?businessId=${businessId}`;
+        if (selected) url += `&source=${selected}`;
+        window.location.href = url;
+    });
+});
+</script>

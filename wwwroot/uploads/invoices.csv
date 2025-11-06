@@ -1,0 +1,3 @@
+InvoiceNumber,CustomerName,IssueDate,DueDate,Currency,Notes,Description,Quantity,UnitPrice,DiscountAmount,TaxAmount
+INV-001,John Doe,2025-09-01,2025-09-15,EUR,First invoice,Consulting,2,150,0,57
+INV-002,Jane Smith,2025-09-05,2025-09-20,EUR,Second invoice,Website Design,1,500,0,120

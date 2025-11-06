@@ -1,0 +1,201 @@
+﻿@model IEnumerable<Finlab.Models.PosOrder>
+
+@{
+    Layout = "~/Views/Shared/_LayoutFinlab.cshtml";
+    ViewData["Title"] = "Orders";
+}
+
+<div class="content-body default-height">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-xl-12">
+
+                <!-- ✅ Success/Error Alerts -->
+                @if (TempData["Success"] != null)
+                {
+                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                        @TempData["Success"]
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                }
+                @if (TempData["Error"] != null)
+                {
+                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                        @TempData["Error"]
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                }
+
+                <div class="page-titles">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="javascript:void(0)">Orders</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">All Orders</li>
+                    </ol>
+                </div>
+
+                <div class="filter cm-content-box box-primary">
+                    <div class="content-title SlideToolHeader d-flex justify-content-between align-items-center">
+                        <div class="cpa">
+                            <i class="fa fa-shopping-cart me-2"></i>Orders
+                        </div>
+
+                        <form asp-controller="Dotypos" asp-action="SyncOrders" method="post" class="m-0">
+                            <button type="submit" class="btn btn-success btn-sm">
+                                <i class="fa fa-sync-alt me-2"></i> Sync Orders
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="cm-content-body form excerpt">
+                        <div class="card-body">
+
+                            <!-- ✅ Search Bar -->
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <input type="text" id="orderSearch" class="form-control w-50" 
+                                       placeholder="🔍 Search by Order ID, Cloud ID, Branch ID, Status, or Payment Method..." />
+                            </div>
+
+                            <div class="table-responsive">
+                                <table class="table table-bordered table-striped table-hover align-middle" id="ordersTable">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>#</th>
+                                            <th>Order ID</th>
+                                            <th>Cloud ID</th>
+                                            <th>Branch ID</th>
+                                            <th>Total (€)</th>
+                                            <th>Status</th>
+                                            <th>Payment Method</th>
+                                            <th>Created</th>
+                                            <th>Updated</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @if (Model != null && Model.Any())
+                                        {
+                                            var count = 1;
+                                            foreach (var order in Model)
+                                            {
+                                                <tr>
+                                                    <td>@count</td>
+                                                    <td>@order.OrderId</td>
+                                                    <td>@order.CloudId</td>
+                                                    <td>@order.BranchId</td>
+                                                    <td>@(order.Total?.ToString("F2") ?? "0.00")</td>
+
+                                                    <!-- ✅ STATUS BADGES -->
+                                                    <td>
+                                                        @switch (order.Status?.ToUpper())
+                                                        {
+                                                            case "OPEN":
+                                                            case "OPENED":
+                                                                <span class="badge bg-warning text-dark">
+                                                                    <i class="fa fa-hourglass-half me-1"></i> Open
+                                                                </span>;
+                                                                break;
+
+                                                            case "CLOSED":
+                                                            case "FINALIZED":
+                                                                <span class="badge bg-success">
+                                                                    <i class="fa fa-check-circle me-1"></i> Closed
+                                                                </span>;
+                                                                break;
+
+                                                            case "CANCELLED":
+                                                            case "STORNO":
+                                                                <span class="badge bg-danger">
+                                                                    <i class="fa fa-times-circle me-1"></i> Cancelled
+                                                                </span>;
+                                                                break;
+
+                                                            case "WAITING":
+                                                            case "READY":
+                                                                <span class="badge bg-info text-dark">
+                                                                    <i class="fa fa-clock me-1"></i> In Progress
+                                                                </span>;
+                                                                break;
+
+                                                            default:
+                                                                <span class="badge bg-secondary">@order.Status</span>;
+                                                                break;
+                                                        }
+                                                    </td>
+
+                                                    <!-- ✅ PAYMENT METHOD BADGES -->
+                                                    <td>
+                                                        @if (!string.IsNullOrEmpty(order.PaymentMethod))
+                                                        {
+                                                            var method = order.PaymentMethod.ToLower();
+
+                                                            if (method.Contains("cash"))
+                                                            {
+                                                                <span class="badge bg-success">
+                                                                    <i class="fa fa-money-bill-wave me-1"></i> Cash
+                                                                </span>;
+                                                            }
+                                                            else if (method.Contains("card") || method.Contains("credit") || method.Contains("debit"))
+                                                            {
+                                                                <span class="badge bg-primary">
+                                                                    <i class="fa fa-credit-card me-1"></i> Card
+                                                                </span>;
+                                                            }
+                                                            else
+                                                            {
+                                                                <span class="badge bg-dark">@order.PaymentMethod</span>;
+                                                            }
+                                                        }
+                                                        else
+                                                        {
+                                                            <span class="badge bg-secondary">N/A</span>;
+                                                        }
+                                                    </td>
+
+                                                    <td>@order.Created?.ToString("dd/MM/yyyy HH:mm")</td>
+                                                    <td>@order.Updated?.ToString("dd/MM/yyyy HH:mm")</td>
+                                                </tr>
+                                                count++;
+                                            }
+                                        }
+                                        else
+                                        {
+                                            <tr>
+                                                <td colspan="9" class="text-center text-muted">No orders found</td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Finlab_style {
+    <link href="~/Finlab/vendor/chartist/css/chartist.min.css" rel="stylesheet" />
+    <link href="~/Finlab/vendor/wow-master/css/libs/animate.css" rel="stylesheet" />
+    <link href="~/Finlab/vendor/bootstrap-datetimepicker/css/bootstrap-datetimepicker.min.css" rel="stylesheet" />
+}
+@section Finlab_script {
+    <script src="~/Finlab/vendor/global/global.min.js"></script>
+    <script src="~/Finlab/vendor/bootstrap-select/dist/js/bootstrap-select.min.js"></script>
+    <script src="~/Finlab/js/custom.min.js"></script>
+    <script src="~/Finlab/js/dlabnav-init.js"></script>
+
+    <!-- ✅ Always Working Live Search Script -->
+    <script>
+        $(document).ready(function () {
+            // when typing inside search bar
+            $("#orderSearch").on("keyup", function () {
+                const value = $(this).val().toLowerCase();
+                // filter all rows based on search text
+                $("#ordersTable tbody tr").filter(function () {
+                    $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1);
+                });
+            });
+        });
+    </script>
+}

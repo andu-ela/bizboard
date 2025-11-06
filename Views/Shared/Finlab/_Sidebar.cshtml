@@ -1,0 +1,144 @@
+﻿@{
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+}
+
+<!--**********************************
+	Sidebar start
+***********************************-->
+<div class="dlabnav" 
+     style="position: fixed; top: 0; left: 0; height: 100vh; width: 270px; background: #f5f7fa; 
+            border-right: 1px solid #e0e6ed; display: flex; flex-direction: column; 
+            justify-content: space-between; box-shadow: 2px 0 10px rgba(0,0,0,0.05); z-index: 10;">
+	
+	<div class="dlabnav-scroll" 
+	     style="flex: 1; overflow-y: auto; padding-top: 2rem; padding-bottom: 2rem;">
+		
+		<ul class="metismenu" id="menu" style="list-style: none; padding: 0; margin: 0;">
+			
+			<!-- Dashboard (Always active) -->
+			<li style="margin-bottom: 0.75rem;">
+				<a href="@Url.Action("Dashboard", "Finlab")"
+				   style="display: flex; align-items: center; gap: 14px; 
+				   font-weight: 600; font-size: 17px; padding: 1rem 1.5rem; 
+				   border-radius: 10px;
+				   background: #01A3FF;
+				   color: white;">
+					<i class="fa-solid fa-gauge" style="font-size: 20px; color: white;"></i>
+					<span class="nav-text">Dashboard</span>
+				</a>
+			</li>
+
+			<!-- Income -->
+			@{
+				bool isIncomeActive = currentController == "Finlab" && currentAction == "Income";
+			}
+			<li>
+				<a href="@Url.Action("Income", "Finlab")"
+				   style="display: flex; align-items: center; gap: 14px; 
+				   font-size: 17px; padding: 1rem 1.5rem; border-radius: 10px;
+				   background: @(isIncomeActive ? "#01A3FF" : "transparent");
+				   color: @(isIncomeActive ? "white" : "#4b5563");">
+					<i class="fa-solid fa-arrow-trend-up" style="font-size: 20px; color: @(isIncomeActive ? "white" : "#6b7280");"></i>
+					<span>Income</span>
+				</a>
+			</li>
+
+			<!-- Outcome -->
+			@{
+				bool isOutcomeActive = currentController == "Finlab" && currentAction == "Outcome";
+			}
+			<li>
+				<a href="@Url.Action("Outcome", "Finlab")"
+				   style="display: flex; align-items: center; gap: 14px; 
+				   font-size: 17px; padding: 1rem 1.5rem; border-radius: 10px;
+				   background: @(isOutcomeActive ? "#01A3FF" : "transparent");
+				   color: @(isOutcomeActive ? "white" : "#4b5563");">
+					<i class="fa-solid fa-arrow-trend-down" style="font-size: 20px; color: @(isOutcomeActive ? "white" : "#6b7280");"></i>
+					<span>Outcome</span>
+				</a>
+			</li>
+
+		@{
+    bool isOrderActive = currentController == "Finlab" && currentAction == "Orders";
+}
+<li>
+    <a href="@Url.Action("Orders", "Finlab")"
+       style="display: flex; align-items: center; gap: 14px; 
+       font-size: 17px; padding: 1rem 1.5rem; border-radius: 10px;
+       background: @(isOrderActive ? "#01A3FF" : "transparent");
+       color: @(isOrderActive ? "white" : "#4b5563");">
+        <i class="fa-solid fa-cart-shopping" style="font-size: 20px; color: @(isOrderActive ? "white" : "#6b7280");"></i>
+        <span>Order</span>
+    </a>
+</li>
+
+@{
+    bool isSalesActive = currentController == "Incomes" && currentAction == "Sales";
+}
+<li>
+    <a href="@Url.Action("Sales", "Incomes", new { businessId = 1 })"
+       style="display: flex; align-items: center; gap: 14px;
+       font-size: 17px; padding: 1rem 1.5rem; border-radius: 10px;
+       background: @(isSalesActive ? "#01A3FF" : "transparent");
+       color: @(isSalesActive ? "white" : "#4b5563");">
+        <i class="fa-solid fa-store" style="font-size: 20px; color: @(isSalesActive ? "white" : "#6b7280");"></i>
+        <span>Sales</span>
+    </a>
+</li>
+
+			<!-- Invoice -->
+			@{
+				bool isInvoiceActive = currentController == "Finlab" && currentAction == "Invoice";
+			}
+			<li>
+				<a href="@Url.Action("Invoice", "Finlab")"
+				   style="display: flex; align-items: center; gap: 14px; 
+				   font-size: 17px; padding: 1rem 1.5rem; border-radius: 10px;
+				   background: @(isInvoiceActive ? "#01A3FF" : "transparent");
+				   color: @(isInvoiceActive ? "white" : "#4b5563");">
+					<i class="fa-regular fa-file-lines" style="font-size: 20px; color: @(isInvoiceActive ? "white" : "#6b7280");"></i>
+					<span>Invoice</span>
+				</a>
+			</li>
+
+			<!-- Contact -->
+			@{
+				bool isContactActive = currentController == "Finlab" && currentAction == "Contact";
+			}
+			<li>
+				<a href="@Url.Action("Contact", "Finlab")"
+				   style="display: flex; align-items: center; gap: 14px; 
+				   font-size: 17px; padding: 1rem 1.5rem; border-radius: 10px;
+				   background: @(isContactActive ? "#01A3FF" : "transparent");
+				   color: @(isContactActive ? "white" : "#4b5563");">
+					<i class="fa-regular fa-address-book" style="font-size: 20px; color: @(isContactActive ? "white" : "#6b7280");"></i>
+					<span>Contact</span>
+				</a>
+			</li>
+
+			<!-- Planner -->
+			@{
+				bool isPlannerActive = currentController == "Finlab" && currentAction == "Kanban";
+			}
+			<li>
+				<a href="@Url.Action("Kanban", "Finlab")"
+				   style="display: flex; align-items: center; gap: 14px; 
+				   font-size: 17px; padding: 1rem 1.5rem; border-radius: 10px;
+				   background: @(isPlannerActive ? "#01A3FF" : "transparent");
+				   color: @(isPlannerActive ? "white" : "#4b5563");">
+					<i class="fa-solid fa-diagram-project" style="font-size: 20px; color: @(isPlannerActive ? "white" : "#6b7280");"></i>
+					<span>Planner</span>
+				</a>
+			</li>
+		</ul>
+	</div>
+
+	<div class="copyright" style="text-align: center; font-size: 13px; color: #6b7280; border-top: 1px solid #e5e7eb; padding: 1rem 0;">
+		<p><strong>BizBoard360 Admin</strong> © 2023 All Rights Reserved</p>
+		<p class="fs-12">Made with <span class="heart"></span> by DexignLab</p>
+	</div>
+</div>
+<!--**********************************
+	Sidebar end
+***********************************-->

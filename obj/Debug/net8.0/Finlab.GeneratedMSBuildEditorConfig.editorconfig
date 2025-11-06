@@ -1,0 +1,473 @@
+is_global = true
+build_property.TargetFramework = net8.0
+build_property.TargetFramework = net8.0
+build_property.TargetPlatformMinVersion = 
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = Finlab
+build_property.RootNamespace = Finlab
+build_property.ProjectDir = C:\Users\EditaLatifi\Documents\testPHC\bizboard360-main\bizboard360-main\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 8.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = C:\Users\EditaLatifi\Documents\testPHC\bizboard360-main\bizboard360-main
+build_property._RazorSourceGeneratorDebug = 
+build_property.EffectiveAnalysisLevelStyle = 8.0
+build_property.EnableCodeStyleSeverity = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Account/ForgotPassword.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxGb3Jnb3RQYXNzd29yZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Account/Login.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxMb2dpbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Account/Register.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxSZWdpc3Rlci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Ajax/Activity.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWpheFxBY3Rpdml0eS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Ajax/EventAgenda.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWpheFxFdmVudEFnZW5kYS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Ajax/FeaturedCompanies.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWpheFxGZWF0dXJlZENvbXBhbmllcy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Ajax/Message.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWpheFxNZXNzYWdlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Ajax/RecentActivity.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWpheFxSZWNlbnRBY3Rpdml0eS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Dotypos/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRG90eXBvc1xJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Dotypos/Orders.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRG90eXBvc1xPcmRlcnMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Finlab/Activity.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRmlubGFiXEFjdGl2aXR5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Finlab/AddBlog.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRmlubGFiXEFkZEJsb2cuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Finlab/AddEmail.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRmlubGFiXEFkZEVtYWlsLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Finlab/AppProfile.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRmlubGFiXEFwcFByb2ZpbGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Finlab/BankImport.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRmlubGFiXEJhbmtJbXBvcnQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Finlab/Banking.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRmlubGFiXEJhbmtpbmcuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Finlab/Blog.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRmlubGFiXEJsb2cuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Finlab/BlogCategory.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRmlubGFiXEJsb2dDYXRlZ29yeS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Finlab/Celandar.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRmlubGFiXENlbGFuZGFyLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Finlab/Chat.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRmlubGFiXENoYXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Finlab/Contact.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRmlubGFiXENvbnRhY3QuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Finlab/Content.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRmlubGFiXENvbnRlbnQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Finlab/ContentAdd.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRmlubGFiXENvbnRlbnRBZGQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Finlab/CreateIncome.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRmlubGFiXENyZWF0ZUluY29tZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Finlab/CreateSale.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRmlubGFiXENyZWF0ZVNhbGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Finlab/EcomCustomers.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRmlubGFiXEVjb21DdXN0b21lcnMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Finlab/EditProfile.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRmlubGFiXEVkaXRQcm9maWxlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Finlab/EmptyPage.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRmlubGFiXEVtcHR5UGFnZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Finlab/FileManager.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRmlubGFiXEZpbGVNYW5hZ2VyLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Finlab/Income.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRmlubGFiXEluY29tZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Finlab/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRmlubGFiXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Finlab/Index2.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRmlubGFiXEluZGV4Mi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Finlab/Invoice.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRmlubGFiXEludm9pY2UuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Finlab/Kanban.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRmlubGFiXEthbmJhbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Finlab/MapJqvmap.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRmlubGFiXE1hcEpxdm1hcC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Finlab/Menu.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRmlubGFiXE1lbnUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Finlab/Orders.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRmlubGFiXE9yZGVycy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Finlab/Outcome.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRmlubGFiXE91dGNvbWUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Finlab/PageError400.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRmlubGFiXFBhZ2VFcnJvcjQwMC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Finlab/PageError403.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRmlubGFiXFBhZ2VFcnJvcjQwMy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Finlab/PageError404.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRmlubGFiXFBhZ2VFcnJvcjQwNC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Finlab/PageError500.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRmlubGFiXFBhZ2VFcnJvcjUwMC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Finlab/PageError503.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRmlubGFiXFBhZ2VFcnJvcjUwMy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Finlab/PageForgotPassword.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRmlubGFiXFBhZ2VGb3Jnb3RQYXNzd29yZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Finlab/PageLockScreen.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRmlubGFiXFBhZ2VMb2NrU2NyZWVuLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Finlab/PageLogin.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRmlubGFiXFBhZ2VMb2dpbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Finlab/PageRegister.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRmlubGFiXFBhZ2VSZWdpc3Rlci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Finlab/Reconcile.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRmlubGFiXFJlY29uY2lsZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Finlab/Sales.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRmlubGFiXFNhbGVzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Finlab/TableBootstrapBasic.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRmlubGFiXFRhYmxlQm9vdHN0cmFwQmFzaWMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Finlab/TableDatatableBasic.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRmlubGFiXFRhYmxlRGF0YXRhYmxlQmFzaWMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Finlab/Ticketing.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRmlubGFiXFRpY2tldGluZy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Finlab/ToDoList.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRmlubGFiXFRvRG9MaXN0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Finlab/UcLightgallery.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRmlubGFiXFVjTGlnaHRnYWxsZXJ5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Finlab/UcNestable.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRmlubGFiXFVjTmVzdGFibGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Finlab/UcNOUISlider.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRmlubGFiXFVjTk9VSVNsaWRlci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Finlab/UcSelect2.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRmlubGFiXFVjU2VsZWN0Mi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Finlab/UcSweetalert.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRmlubGFiXFVjU3dlZXRhbGVydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Finlab/UcToastr.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRmlubGFiXFVjVG9hc3RyLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Finlab/UIAccordion.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRmlubGFiXFVJQWNjb3JkaW9uLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Finlab/UIAlert.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRmlubGFiXFVJQWxlcnQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Finlab/UIBadge.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRmlubGFiXFVJQmFkZ2UuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Finlab/UIButton.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRmlubGFiXFVJQnV0dG9uLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Finlab/UIButtonGroup.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRmlubGFiXFVJQnV0dG9uR3JvdXAuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Finlab/UICard.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRmlubGFiXFVJQ2FyZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Finlab/UICarousel.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRmlubGFiXFVJQ2Fyb3VzZWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Finlab/UIDropdown.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRmlubGFiXFVJRHJvcGRvd24uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Finlab/UIGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRmlubGFiXFVJR3JpZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Finlab/UIListGroup.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRmlubGFiXFVJTGlzdEdyb3VwLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Finlab/UIModal.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRmlubGFiXFVJTW9kYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Finlab/UIPagination.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRmlubGFiXFVJUGFnaW5hdGlvbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Finlab/UIPopover.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRmlubGFiXFVJUG9wb3Zlci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Finlab/UIProgressbar.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRmlubGFiXFVJUHJvZ3Jlc3NiYXIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Finlab/UITab.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRmlubGFiXFVJVGFiLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Finlab/UITypography.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRmlubGFiXFVJVHlwb2dyYXBoeS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Finlab/Users.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRmlubGFiXFVzZXJzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Finlab/WidgetCard.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRmlubGFiXFdpZGdldENhcmQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Finlab/WidgetChart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRmlubGFiXFdpZGdldENoYXJ0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Finlab/WidgetList.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRmlubGFiXFdpZGdldExpc3QuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Home/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Home/Privacy.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxQcml2YWN5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Reminder/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmVtaW5kZXJcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Shared/Error.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEVycm9yLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Shared/Finlab/_AddFriend.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEZpbmxhYlxfQWRkRnJpZW5kLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Shared/Finlab/_Chatbox.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEZpbmxhYlxfQ2hhdGJveC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Shared/Finlab/_ContactModel.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEZpbmxhYlxfQ29udGFjdE1vZGVsLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Shared/Finlab/_EmailModal.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEZpbmxhYlxfRW1haWxNb2RhbC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Shared/Finlab/_EventAgenda.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEZpbmxhYlxfRXZlbnRBZ2VuZGEuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Shared/Finlab/_Footer.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEZpbmxhYlxfRm9vdGVyLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Shared/Finlab/_Header.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEZpbmxhYlxfSGVhZGVyLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Shared/Finlab/_HeaderNoWidget.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEZpbmxhYlxfSGVhZGVyTm9XaWRnZXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Shared/Finlab/_InvoiceDetails.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEZpbmxhYlxfSW52b2ljZURldGFpbHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Shared/Finlab/_Message.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEZpbmxhYlxfTWVzc2FnZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Shared/Finlab/_Meta.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEZpbmxhYlxfTWV0YS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Shared/Finlab/_NevHeader.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEZpbmxhYlxfTmV2SGVhZGVyLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Shared/Finlab/_NewInvites.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEZpbmxhYlxfTmV3SW52aXRlcy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Shared/Finlab/_PreLoader.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEZpbmxhYlxfUHJlTG9hZGVyLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Shared/Finlab/_ShareModal.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEZpbmxhYlxfU2hhcmVNb2RhbC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Shared/Finlab/_Sidebar.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEZpbmxhYlxfU2lkZWJhci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Shared/Finlab/_Task.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEZpbmxhYlxfVGFzay5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Shared/Finlab/_WalletSidebar.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEZpbmxhYlxfV2FsbGV0U2lkZWJhci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Shared/_ReminderWidget.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9SZW1pbmRlcldpZGdldC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Shared/_ValidationScriptsPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Shared/_Layout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = b-24svp4ftxz
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Shared/_LayoutFinlab.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXRGaW5sYWIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = b-c1vdxij08y
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Shared/_LayoutFinlabAjax.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXRGaW5sYWJBamF4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = b-s7vf5idgr1
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Shared/_LayoutFinlabAuth.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXRGaW5sYWJBdXRoLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = b-dlaldydzne
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Shared/_LayoutFinlabAuthh100.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXRGaW5sYWJBdXRoaDEwMC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = b-srzaih9abr
+
+[C:/Users/EditaLatifi/Documents/testPHC/bizboard360-main/bizboard360-main/Views/Shared/_LayoutFinlabIndex.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXRGaW5sYWJJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = b-0ay7pvrqaq

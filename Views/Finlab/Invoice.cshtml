@@ -1,0 +1,405 @@
+﻿@{
+    Layout = "~/Views/Shared/_LayoutFinlab.cshtml";
+    ViewData["Title"] = "Invoices";
+}
+
+<div class="container-fluid px-4 mt-4">
+    <div class="page-header d-flex align-items-center justify-content-between mb-4">
+        <h2 class="mb-0 gradient-title">📄 Invoices</h2>
+        <div class="d-flex gap-2">
+            <button class="btn btn-primary btn-neo" data-bs-toggle="modal" data-bs-target="#createInvoiceModal">
+                <span class="btn-glow"></span> ➕ Create New Invoice
+            </button>
+        </div>
+    </div>
+
+    <div id="alertBox"></div>
+
+    <!-- Upload Invoice Form -->
+    <form id="invoiceForm" enctype="multipart/form-data" class="card glass-card p-4 mb-4 shadow-soft">
+        <div class="card-title-row">
+            <h5 class="mb-3 m-0 d-flex align-items-center gap-2">
+                <span class="title-dot"></span>
+                Upload Existing Invoice
+            </h5>
+        </div>
+
+        <div class="row g-3">
+            <div class="col-12">
+                <label class="form-label">Invoice File (PDF)</label>
+                <div class="input-file-neo">
+                    <input type="file" name="file" class="form-control" required />
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Client</label>
+                <input type="text" name="client" class="form-control form-control-neo" placeholder="Client name" required />
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Contact</label>
+                <input type="email" name="contact" class="form-control form-control-neo" placeholder="Client email or phone" required />
+            </div>
+
+            <div class="col-md-3">
+                <label class="form-label">Amount</label>
+                <input type="number" step="0.01" name="amount" class="form-control form-control-neo" placeholder="Invoice amount" required />
+            </div>
+
+            <div class="col-md-3">
+                <label class="form-label">Due Date</label>
+                <input type="date" name="dueDate" class="form-control form-control-neo" required />
+            </div>
+
+            <div class="col-md-3">
+                <label class="form-label">Type</label>
+                <select name="type" class="form-select form-select-neo" required>
+                    <option value="Income" selected>Income</option>
+                    <option value="Expense">Expense</option>
+                </select>
+            </div>
+
+            <div class="col-md-3">
+                <label class="form-label">Status</label>
+                <select name="status" class="form-select form-select-neo" required>
+                    <option value="Pending" selected>Pending</option>
+                    <option value="Paid">Paid</option>
+                    <option value="Overdue">Overdue</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-end mt-3">
+            <button type="submit" class="btn btn-primary btn-neo">
+                <span class="btn-glow"></span> Upload Invoice
+            </button>
+        </div>
+    </form>
+
+    <!-- Create Invoice Modal -->
+    <div class="modal fade" id="createInvoiceModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-neo">
+            <div class="modal-content glass-card">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title d-flex align-items-center gap-2 m-0">
+                        <span class="title-dot"></span> Create Invoice Template
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="createInvoiceForm" class="row g-3">
+                        <div class="col-md-6"><input type="text" name="client" class="form-control form-control-neo" placeholder="Client name" required></div>
+                        <div class="col-md-6"><input type="email" name="contact" class="form-control form-control-neo" placeholder="Client email" required></div>
+                        <div class="col-md-4"><input type="number" step="0.01" name="amount" class="form-control form-control-neo" placeholder="Total amount" required></div>
+                        <div class="col-md-4"><input type="date" name="dueDate" class="form-control form-control-neo" required></div>
+                        <div class="col-12">
+                            <textarea name="items" class="form-control form-control-neo" rows="4" placeholder='[{"description":"Service","quantity":1,"unitPrice":100}]'></textarea>
+                        </div>
+                        <div class="col-12 d-flex justify-content-end">
+                            <button type="submit" class="btn btn-primary btn-neo">
+                                <span class="btn-glow"></span> Generate PDF
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer border-0 pt-0">
+                    <small class="text-muted">A PDF will be generated, saved and listed below automatically.</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Invoices Table -->
+    <div class="card glass-card shadow-soft mt-4">
+        <div class="card-body">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+                <h5 class="card-title m-0 d-flex align-items-center gap-2"><span class="title-dot"></span> Invoices List</h5>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle neo-table">
+                    <thead>
+                        <tr>
+                            <th>Invoice #</th>
+                            <th>Type</th>
+                            <th>Status</th>
+                            <th>Amount</th>
+                            <th>Due Date</th>
+                            <th>File</th>
+                        </tr>
+                    </thead>
+                    <tbody id="invoiceTableBody">
+                        <tr><td colspan="6" class="text-center py-4">Loading invoices...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Invoice Calendar -->
+    <div class="card glass-card shadow-soft mt-4 mb-5">
+        <div class="card-body">
+            <h5 class="card-title mb-3 m-0 d-flex align-items-center gap-2">
+                <span class="title-dot"></span> Invoice Calendar
+            </h5>
+            <div id="invoiceCalendar" class="calendar-neo"></div>
+        </div>
+    </div>
+</div>
+
+
+@section Finlab_style {
+    <link href="~/Finlab/vendor/wow-master/css/libs/animate.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+    <style>
+        :root {
+            --primary-blue: #3B82F6;
+            --secondary-blue: #2563EB;
+            --light-blue: #E0E7FF;
+            --text-dark: #1E293B;
+            --card-bg: #FFFFFF;
+            --border-color: #E5E7EB;
+        }
+
+        body {
+            font-family: 'Raleway', sans-serif;
+            background-color: #F9FAFB;
+            color: var(--text-dark);
+        }
+
+        .gradient-title {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 800;
+        }
+
+        .glass-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+        }
+
+        .shadow-soft {
+            box-shadow: 0 4px 14px rgba(0, 0, 0, .05);
+        }
+
+        .title-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--primary-blue);
+            display: inline-block;
+        }
+
+        .form-control-neo,
+        .form-select-neo {
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            color: #111827;
+        }
+
+        .form-control-neo:focus,
+        .form-select-neo:focus {
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 .25rem rgba(59,130,246,.25);
+        }
+
+        .form-select-neo {
+            min-width: 100%;
+            white-space: nowrap;
+        }
+
+        .btn-neo {
+            position: relative;
+            overflow: hidden;
+            border: none;
+            border-radius: 10px;
+            padding: .6rem 1.2rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            color: #fff;
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+
+        .btn-neo:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(37,99,235,.3);
+        }
+
+        .btn-glow {
+            position: absolute;
+            inset: -1px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, rgba(255,255,255,.4), transparent);
+            opacity: .3;
+        }
+
+        .neo-table thead th {
+            background: var(--light-blue);
+            color: var(--secondary-blue);
+            border: none;
+            font-weight: 700;
+        }
+
+        .neo-table tbody tr:hover {
+            background: rgba(59,130,246,.08);
+        }
+
+        .neo-table td a {
+            display: inline-block;
+            padding: .3rem .7rem;
+            border-radius: 8px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .calendar-neo .fc {
+            color: var(--text-dark);
+            --fc-border-color: var(--border-color);
+        }
+
+        .calendar-neo .fc-event {
+            border: 0 !important;
+            border-radius: 10px !important;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue)) !important;
+            color: #fff !important;
+            font-weight: 600;
+        }
+
+        .modal-content.glass-card {
+            background: #FFFFFF;
+            box-shadow: 0 20px 40px rgba(0,0,0,.1);
+        }
+
+        .btn-close-white {
+            filter: invert(0);
+        }
+
+        .container-fluid {
+            max-width: 1400px;
+        }
+    </style>
+}
+
+
+@section Finlab_script {
+    <script src="~/Finlab/vendor/global/global.min.js"></script>
+    <script src="~/Finlab/vendor/bootstrap-select/dist/js/bootstrap-select.min.js"></script>
+    <script src="~/Finlab/vendor/draggable/draggable.js"></script>
+    <script src="~/Finlab/vendor/wow-master/dist/wow.min.js"></script>
+    <script src="~/Finlab/js/custom.min.js"></script>
+    <script src="~/Finlab/js/dlabnav-init.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.js"></script>
+
+    <script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const tableBody = document.getElementById("invoiceTableBody");
+        const alertBox = document.getElementById("alertBox");
+        const calendarEl = document.getElementById("invoiceCalendar");
+
+        const calendar = new FullCalendar.Calendar(calendarEl, {
+            initialView: 'dayGridMonth',
+            height: 650,
+            headerToolbar: { left: 'prev,next today', center: 'title', right: 'dayGridMonth,listWeek' },
+            events: '/api/Invoice/calendar',
+            eventClick: info => {
+                info.jsEvent.preventDefault();
+                if (info.event.url) window.open(info.event.url, "_blank");
+            },
+        });
+        calendar.render();
+
+        loadInvoices();
+
+        document.getElementById("invoiceForm").addEventListener("submit", async e => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            try {
+                const res = await fetch("/api/Invoice/upload", { method: "POST", body: formData });
+                const result = await res.json();
+                if (res.ok) {
+                    showAlert("success", result.message);
+                    e.target.reset();
+                    loadInvoices();
+                    calendar.refetchEvents();
+                } else {
+                    showAlert("danger", "Error: " + JSON.stringify(result.errors || result));
+                }
+            } catch {
+                showAlert("danger", "Upload failed.");
+            }
+        });
+
+        document.getElementById("createInvoiceForm").addEventListener("submit", async e => {
+            e.preventDefault();
+            const form = e.target;
+            const dto = {
+                client: form.client.value,
+                contact: form.contact.value,
+                amount: parseFloat(form.amount.value),
+                dueDate: form.dueDate.value,
+                items: JSON.parse(form.items.value || "[]")
+            };
+            try {
+                const res = await fetch("/api/Invoice/create", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(dto)
+                });
+                const result = await res.json();
+                if (res.ok) {
+                    showAlert("success", `Invoice created! <a href="${result.fileUrl}" target="_blank">Download PDF</a>`);
+                    form.reset();
+                    loadInvoices();
+                    calendar.refetchEvents();
+                    bootstrap.Modal.getInstance(document.getElementById("createInvoiceModal")).hide();
+                } else {
+                    showAlert("danger", "Error: " + JSON.stringify(result));
+                }
+            } catch {
+                showAlert("danger", "Create invoice failed.");
+            }
+        });
+
+        async function loadInvoices() {
+            tableBody.innerHTML = `<tr><td colspan="6" class="text-center py-4">Loading...</td></tr>`;
+            try {
+                const res = await fetch("/api/Invoice");
+                const data = await res.json();
+                if (res.ok && data.invoices?.length > 0) {
+                    tableBody.innerHTML = "";
+                    data.invoices.forEach(inv => {
+                        const row = `
+                            <tr>
+                                <td><span class="badge bg-primary rounded-pill px-3 py-2">#${inv.invoiceId}</span></td>
+                                <td>${inv.type}</td>
+                                <td>${inv.status}</td>
+                                <td><strong>${Number(inv.amount).toFixed(2)}</strong></td>
+                                <td>${new Date(inv.dueDate).toLocaleDateString()}</td>
+                                <td><a href="${inv.fileLink}" target="_blank">Download</a></td>
+                            </tr>`;
+                        tableBody.insertAdjacentHTML("beforeend", row);
+                    });
+                } else {
+                    tableBody.innerHTML = `<tr><td colspan="6" class="text-center py-4">No invoices found</td></tr>`;
+                }
+            } catch {
+                tableBody.innerHTML = `<tr><td colspan="6" class="text-center text-danger py-4">Error loading invoices</td></tr>`;
+            }
+        }
+
+        function showAlert(type, message) {
+            alertBox.innerHTML = `
+                <div class="alert alert-${type} alert-dismissible fade show" role="alert">
+                    ${message}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>`;
+        }
+    });
+    </script>
+}

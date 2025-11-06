@@ -1,0 +1,295 @@
+@model IEnumerable<Finlab.Models.Income>
+
+@{
+    Layout = "~/Views/Shared/_LayoutFinlab.cshtml";
+    ViewData["Title"] = "Income Control";
+}
+
+<div class="content-body default-height">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-xl-12">
+
+                <!-- ✅ Message Alerts -->
+                @if (TempData["Success"] != null)
+                {
+                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                        @TempData["Success"]
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                }
+                @if (TempData["Error"] != null)
+                {
+                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                        @TempData["Error"]
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                }
+
+                <!-- 🧭 Breadcrumb -->
+                <div class="page-titles">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item">Finance</li>
+                        <li class="breadcrumb-item active">Income Control</li>
+                    </ol>
+                </div>
+
+                <!-- 🧾 HEADER -->
+                <div class="filter cm-content-box box-primary">
+                    <div class="content-title d-flex justify-content-between align-items-center">
+                        <h5><i class="fa fa-wallet me-2"></i>Income Records</h5>
+
+                        <div class="d-flex gap-2">
+                            <form asp-controller="Incomes" asp-action="SyncFromPos" method="post" class="m-0">
+                                <button type="submit" class="btn btn-primary btn-sm">
+                                    <i class="fa fa-sync-alt me-2"></i>Sync from POS
+                                </button>
+                            </form>
+
+                            <form asp-controller="Incomes" asp-action="SyncFromInvoices" method="post" class="m-0">
+                                <button type="submit" class="btn btn-info btn-sm">
+                                    <i class="fa fa-file-invoice me-2"></i>Sync from Invoices
+                                </button>
+                            </form>
+
+                            <a asp-controller="Incomes" asp-action="Create" class="btn btn-success btn-sm">
+                                <i class="fa fa-plus me-2"></i>Add Income
+                            </a>
+
+                            <a asp-controller="Incomes" asp-action="CreateSale" asp-route-businessId="1" class="btn btn-warning btn-sm text-white">
+                                <i class="fa fa-hand-holding-usd me-2"></i>Add Manual Sale
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="card-body">
+                        <!-- 📊 STATISTICS SECTION -->
+                        <div class="row mb-4">
+                            <div class="col-md-4">
+                                <div class="stat-card p-3 border rounded shadow-sm d-flex align-items-center">
+                                    <div class="card-box-icon cash-icon me-3">
+                                        <i class="fa fa-coins fa-2x text-success"></i>
+                                    </div>
+                                    <div>
+                                        <h6 class="text-muted mb-1">Cash (Today)</h6>
+                                        <h4 id="cashToday">0 €</h4>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="stat-card p-3 border rounded shadow-sm d-flex align-items-center">
+                                    <div class="card-box-icon card-icon me-3">
+                                        <i class="fa fa-credit-card fa-2x text-primary"></i>
+                                    </div>
+                                    <div>
+                                        <h6 class="text-muted mb-1">Card (Today)</h6>
+                                        <h4 id="cardToday">0 €</h4>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="stat-card p-3 border rounded shadow-sm d-flex align-items-center">
+                                    <div class="card-box-icon total-icon me-3">
+                                        <i class="fa fa-wallet fa-2x text-warning"></i>
+                                    </div>
+                                    <div>
+                                        <h6 class="text-muted mb-1">Total (Today)</h6>
+                                        <h4 id="totalToday">0 €</h4>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 📈 DAILY CHART -->
+                        <div id="incomeChart"></div>
+
+                        <!-- 📅 MONTHLY CHART -->
+                        <div class="card mt-5">
+                            <div class="card-body">
+                                <h5 class="card-title mb-3"><i class="fa fa-chart-bar me-2 text-primary"></i>Monthly Income Overview</h5>
+                                <canvas id="monthlyIncomeChart" style="height: 350px;"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- 🔽 FILTER DROPDOWN -->
+                        <div class="d-flex justify-content-end mb-3 mt-4">
+                            <div class="d-flex align-items-center gap-2">
+                                <label for="sourceFilter" class="fw-semibold me-2 mb-0">Filter by Source:</label>
+                                <select id="sourceFilter" class="form-select form-select-sm w-auto" onchange="filterBySource(this.value)">
+                                    <option value="">All Sources</option>
+                                    <option value="POS">POS</option>
+                                    <option value="Bank">Bank</option>
+                                    <option value="Manual">Manual</option>
+                                    <option value="Invoice">Invoice</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- 📋 TABLE -->
+                        <div class="table-responsive mt-4">
+                            <table class="table table-striped table-hover align-middle">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Source</th>
+                                        <th>Category</th>
+                                        <th>Payment Method</th>
+                                        <th>Amount (€)</th>
+                                        <th>Date Received</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="incomeTableBody">
+                                    <tr><td colspan="6" class="text-center text-muted">Loading data...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Finlab_style {
+    <link href="~/Finlab/vendor/wow-master/css/libs/animate.css" rel="stylesheet" />
+    <style>
+        #incomeChart { height: 300px !important; width: 100%; }
+        .card-box-icon {
+            width: 60px; height: 60px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 12px; background: #f5f7fa;
+            transition: all 0.3s ease;
+        }
+        .card-box-icon svg, .card-box-icon i { transition: transform 0.3s ease, fill 0.3s ease; }
+        .stat-card:hover .cash-icon { background: #e8f5e9; }
+        .stat-card:hover .cash-icon i { transform: scale(1.2); color: #1e7e34; }
+        .stat-card:hover .card-icon { background: #e7f0ff; }
+        .stat-card:hover .card-icon i { transform: scale(1.2); color: #0056b3; }
+        .stat-card:hover .total-icon { background: #fff8e1; }
+        .stat-card:hover .total-icon i { transform: scale(1.2); color: #e0a800; }
+    </style>
+}
+
+@section Finlab_script {
+    <script src="~/Finlab/vendor/global/global.min.js"></script>
+    <script src="~/Finlab/vendor/bootstrap-select/dist/js/bootstrap-select.min.js"></script>
+    <script src="~/Finlab/vendor/swiper/js/swiper-bundle.min.js"></script>
+    <script src="~/Finlab/vendor/wow-master/dist/wow.min.js"></script>
+    <script src="~/Finlab/js/custom.min.js"></script>
+    <script src="~/Finlab/js/dlabnav-init.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            // ✅ Daily chart
+            $.getJSON('/Incomes/GetIncomeStats', function (data) {
+                $("#cashToday").text(data.today.cash.toFixed(2) + " €");
+                $("#cardToday").text(data.today.card.toFixed(2) + " €");
+                $("#totalToday").text((data.today.cash + data.today.card).toFixed(2) + " €");
+
+                var dailyOptions = {
+                    chart: { type: 'line', height: 300, toolbar: { show: false } },
+                    series: [
+                        { name: 'Cash', data: data.daily.map(x => x.cash) },
+                        { name: 'Card', data: data.daily.map(x => x.card) }
+                    ],
+                    xaxis: { categories: data.daily.map(x => x.label) },
+                    colors: ['#28a745', '#007bff'],
+                    stroke: { curve: 'smooth', width: 3 },
+                    markers: { size: 5, colors: ['#fff'], strokeColors: ['#28a745', '#007bff'] },
+                    grid: { borderColor: '#e0e0e0', strokeDashArray: 4 }
+                };
+                var chart = new ApexCharts(document.querySelector("#incomeChart"), dailyOptions);
+                chart.render();
+            });
+
+            // 📅 Monthly chart
+            fetch('/Incomes/GetMonthlyIncomeData')
+                .then(res => res.json())
+                .then(data => {
+                    const labels = data.map(x => x.month || x.Month);
+                    const totals = data.map(x => x.total || x.Total);
+
+                    const ctx = document.getElementById('monthlyIncomeChart').getContext('2d');
+                    new Chart(ctx, {
+                        type: 'bar',
+                        data: {
+                            labels: labels,
+                            datasets: [{
+                                label: 'Monthly Income (€)',
+                                data: totals,
+                                backgroundColor: 'rgba(54, 162, 235, 0.4)',
+                                borderColor: 'rgba(54, 162, 235, 1)',
+                                borderWidth: 2,
+                                borderRadius: 8
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            plugins: {
+                                title: {
+                                    display: true,
+                                    text: 'Income per Month (Yearly Overview)',
+                                    font: { size: 16 }
+                                },
+                                legend: { display: true, position: 'bottom' }
+                            },
+                            scales: {
+                                y: {
+                                    beginAtZero: true,
+                                    title: { display: true, text: 'Total (€)' }
+                                },
+                                x: {
+                                    title: { display: true, text: 'Month' }
+                                }
+                            }
+                        }
+                    });
+                })
+                .catch(err => console.error('Error loading monthly chart:', err));
+
+            // ✅ Fill income table
+            fetch('/Incomes/GetIncomeWithProducts')
+                .then(res => res.json())
+                .then(data => {
+                    const tableBody = document.getElementById("incomeTableBody");
+                    tableBody.innerHTML = "";
+
+                    if (data.length === 0) {
+                        tableBody.innerHTML = `<tr><td colspan="7" class="text-center text-muted">No income records found</td></tr>`;
+                        return;
+                    }
+
+                    data.forEach((item, index) => {
+                        const description = item.description || "—";
+                        const row = `
+                            <tr>
+                                <td>${index + 1}</td>
+                                <td>${item.source}</td>
+                                <td>${item.category}</td>
+                                <td>${item.paymentMethod}</td>
+                                <td>${item.amount.toFixed(2)}</td>
+                                <td>${new Date(item.dateReceived).toLocaleDateString()}</td>
+                                <td>${description}</td>
+                            </tr>`;
+                        tableBody.insertAdjacentHTML("beforeend", row);
+                    });
+                })
+                .catch(err => {
+                    console.error('⚠️ Error loading income data:', err);
+                    document.getElementById("incomeTableBody").innerHTML =
+                        `<tr><td colspan="7" class="text-center text-danger">Failed to load data.</td></tr>`;
+                });
+        });
+
+        // 🔹 Dropdown Filter Function
+        function filterBySource(source) {
+            const businessId = '@ViewBag.BusinessId';
+            let url = `/Incomes/Sales?businessId=${businessId}`;
+            if (source) url += `&source=${source}`;
+            window.location.href = url;
+        }
+    </script>
+}

@@ -1,0 +1,286 @@
+@{
+    Layout = "~/Views/Shared/_LayoutFinlab.cshtml";
+}
+
+<div class="content-body default-height">
+    <div class="container-fluid">
+
+        <!-- ===== Outcome Chart Card ===== -->
+        <div class="card crypto-chart mb-4 shadow-sm rounded">
+            <div class="card-header pb-0 border-0 flex-wrap">
+                <div class="mb-2 mb-sm-0">
+                    <div class="chart-title mb-3">
+                        <h2 class="card-title" style="color:#8B5CF6;">Outcome</h2> <!-- Purple -->
+                    </div>
+                    <div class="d-flex align-items-center mb-3 mb-sm-0">
+                        <div class="round weekly me-4">
+                            <div>
+                                <input type="radio" id="outcomeWeek" name="outcomeToggle" checked>
+                                <label for="outcomeWeek" class="checkmark"></label>
+                            </div>
+                            <div>
+                                <p class="mb-0">This Week</p>
+                                <h6 class="mb-0" style="color:#8B5CF6;" id="weekTotal">$3,250</h6>
+                            </div>
+                        </div>
+                        <div class="round">
+                            <div>
+                                <input type="radio" id="outcomeMonth" name="outcomeToggle">
+                                <label for="outcomeMonth" class="checkmark"></label>
+                            </div>
+                            <div>
+                                <p class="mb-0">This Month</p>
+                                <h6 class="mb-0" style="color:#3B82F6;" id="monthTotal">$12,800</h6>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-static">
+                    <div class="d-flex align-items-center mb-3">
+                        <select id="outcomeSelect" class="image-select default-select dashboard-select">
+                            <option value="month" selected>This Month</option>
+                            <option value="week">This Week</option>
+                        </select>
+                    </div>
+                    <div class="progress-content">
+                        <div class="d-flex justify-content-between">
+                            <p class="mb-0">Total</p>
+                            <p class="mb-0" id="outcomeTotal" style="color:#8B5CF6;">$3,250</p>
+                        </div>
+                        <div class="progress mt-1">
+                            <div class="progress-bar" id="outcomeProgress" style="width:20%; background-color:#8B5CF6;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body pt-2 custome-tooltip pb-0">
+                <div id="outcomeChart"></div>
+            </div>
+        </div>
+
+        <!-- ===== Outcome Control Table ===== -->
+        <div class="row">
+            <div class="col-12 mb-4">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-light border-0">
+                        <h5 class="card-title mb-0" style="color:#8B5CF6;">
+                            <i class="la la-arrow-down me-2" style="color:#8B5CF6;"></i> Outcome Control
+                        </h5>
+                    </div>
+                    <div class="card-body p-0">
+                        <table class="table table-hover align-middle mb-0 w-100">
+                            <thead style="background:#F3F4F6;">
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Date</th>
+                                    <th>Type</th>
+                                    <th>Description</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                    <th class="text-end">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>#OUT-001</td>
+                                    <td>Mar 01, 2025</td>
+                                    <td>Invoice (Auto)</td>
+                                    <td>Supplier invoice for materials</td>
+                                    <td>$800</td>
+                                    <td><span class="badge w-100" style="background:#0D9488;">Paid</span></td>
+                                    <td class="text-end"><button class="btn btn-primary btn-sm btn-action">Details</button></td>
+                                </tr>
+                                <tr>
+                                    <td>#OUT-002</td>
+                                    <td>Mar 02, 2025</td>
+                                    <td>Rent</td>
+                                    <td>Office monthly rent</td>
+                                    <td>$1,200</td>
+                                    <td><span class="badge w-100" style="background:#8B5CF6;">Pending</span></td>
+                                    <td class="text-end"><button class="btn btn-primary btn-sm btn-action">Confirm</button></td>
+                                </tr>
+                                <tr>
+                                    <td>#OUT-003</td>
+                                    <td>Mar 03, 2025</td>
+                                    <td>Salaries</td>
+                                    <td>Staff salaries (March)</td>
+                                    <td>$4,500</td>
+                                    <td><span class="badge w-100" style="background:#3B82F6;">Processing</span></td>
+                                    <td class="text-end"><button class="btn btn-primary btn-sm btn-action">Details</button></td>
+                                </tr>
+                                <tr>
+                                    <td>#OUT-004</td>
+                                    <td>Mar 04, 2025</td>
+                                    <td>Delivery Fees</td>
+                                    <td>Courier delivery payments</td>
+                                    <td>$250</td>
+                                    <td><span class="badge w-100" style="background:#1E3A8A;">Issued</span></td>
+                                    <td class="text-end"><button class="btn btn-primary btn-sm btn-action">View</button></td>
+                                </tr>
+                                <tr>
+                                    <td>#OUT-005</td>
+                                    <td>Mar 05, 2025</td>
+                                    <td>Unexpected Cost</td>
+                                    <td>Maintenance service</td>
+                                    <td>$320</td>
+                                    <td><span class="badge w-100" style="background:#8B5CF6;">Overdue</span></td>
+                                    <td class="text-end"><button class="btn btn-primary btn-sm btn-action">Pay</button></td>
+                                </tr>
+                                <tr>
+                                    <td>#OUT-006</td>
+                                    <td>Mar 06, 2025</td>
+                                    <td>Other Cost</td>
+                                    <td>Marketing campaign expense</td>
+                                    <td>$600</td>
+                                    <td><span class="badge w-100" style="background:#3B82F6;">Pending</span></td>
+                                    <td class="text-end"><button class="btn btn-primary btn-sm btn-action">Confirm</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+@section Finlab_style {
+    <link href="~/Finlab/vendor/wow-master/css/libs/animate.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Raleway', sans-serif; }
+        #outcomeChart { height: 300px !important; width: 100%; }
+        .table .badge { min-width: 110px; padding: 6px 12px; border-radius: 6px; font-size: 0.85rem; color:#fff; }
+        .btn-action { min-width: 110px; text-align: center; }
+        .table-hover tbody tr:hover { background-color: #f9fafb; }
+        .card-body table { table-layout: auto; width: 100% !important; }
+        .table th:nth-child(4), .table td:nth-child(4) { width: 40%; }
+        .table th:nth-child(6), .table td:nth-child(6),
+        .table th:nth-child(7), .table td:nth-child(7) { width: 120px; }
+
+        /* Custom outcome radios */
+        .round input[type="radio"] { display: none; }
+        .round .checkmark {
+            height: 20px; width: 20px;
+            border-radius: 50%; border: 2px solid #8B5CF6;
+            display: inline-block; position: relative;
+            margin-right: 8px; cursor: pointer;
+        }
+        .round input[type="radio"]:checked + .checkmark {
+            background-color: #8B5CF6; border-color: #8B5CF6;
+        }
+        .round input[type="radio"]:checked + .checkmark:after {
+            content: ""; position: absolute; top: 4px; left: 4px;
+            width: 8px; height: 8px; border-radius: 50%;
+            background: #fff;
+        }
+    </style>
+}
+
+@section Finlab_script {
+    <script src="~/Finlab/vendor/global/global.min.js"></script>
+    <script src="~/Finlab/vendor/bootstrap-select/dist/js/bootstrap-select.min.js"></script>
+    <script src="~/Finlab/vendor/swiper/js/swiper-bundle.min.js"></script>
+    <script src="~/Finlab/vendor/wow-master/dist/wow.min.js"></script>
+    <script src="~/Finlab/js/custom.min.js"></script>
+    <script src="~/Finlab/js/dlabnav-init.js"></script>
+    <script src="~/Finlab/js/demo.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <script>
+        $(document).ready(function () {
+            var weeklyData = [400, 600, 1200, 300, 350, 400];
+            var monthlyData = [800, 1200, 4500, 250, 320, 600];
+
+   
+            var chart = new ApexCharts(document.querySelector("#outcomeChart"), {
+                chart: { type: 'bar', height: 300, toolbar: { show: false } },
+                plotOptions: {
+                    bar: {
+                        borderRadius: 8,
+                        columnWidth: '45%',
+                        endingShape: 'rounded'
+                    }
+                },
+                dataLabels: {
+                    enabled: true,
+                    style: {
+                        colors: ['#fff'],
+                        fontSize: '12px',
+                        fontWeight: '600'
+                    }
+                },
+                series: [{ name: 'Outcome', data: weeklyData }],
+                xaxis: {
+                    categories: ['Invoices', 'Rent', 'Salaries', 'Delivery', 'Unexpected', 'Other']
+                },
+                colors: ['#8B5CF6'],
+                fill: {
+                    type: 'gradient',
+                    gradient: {
+                        shade: 'light',
+                        type: "vertical",
+                        gradientToColors: ['#A78BFA'], // lighter purple
+                        opacityFrom: 0.9,
+                        opacityTo: 0.7,
+                        stops: [0, 100]
+                    }
+                },
+                grid: { borderColor: '#e0e0e0', strokeDashArray: 4 }
+            });
+
+            chart.render();
+
+            function updateChart(data, total, mode) {
+                let color, gradientTo;
+                if (mode === "week") {
+                    color = "#8B5CF6";       // Purple
+                    gradientTo = "#A78BFA"; // Light purple
+                } else {
+                    color = "#3B82F6";       // Blue
+                    gradientTo = "#60A5FA"; // Light blue
+                }
+
+                chart.updateSeries([{ data: data }]);
+                chart.updateOptions({
+                    colors: [color],
+                    fill: {
+                        type: 'gradient',
+                        gradient: {
+                            shade: 'light',
+                            type: "vertical",
+                            gradientToColors: [gradientTo],
+                            opacityFrom: 0.9,
+                            opacityTo: 0.7,
+                            stops: [0, 100]
+                        }
+                    }
+                });
+
+                $("#outcomeTotal").text("$" + total.toLocaleString());
+                $("#outcomeProgress").css({
+                    width: (total / 20000 * 100) + "%",
+                    backgroundColor: color
+                });
+            }
+
+            // Events
+            $("#outcomeWeek").on("change", function () {
+                if ($(this).is(":checked")) updateChart(weeklyData, 3250, "week");
+            });
+
+            $("#outcomeMonth").on("change", function () {
+                if ($(this).is(":checked")) updateChart(monthlyData, 12800, "month");
+            });
+
+            $("#outcomeSelect").on("change", function () {
+                var val = $(this).val();
+                if (val === "week") {
+                    $("#outcomeWeek").prop("checked", true).trigger("change");
+                } else if (val === "month") {
+                    $("#outcomeMonth").prop("checked", true).trigger("change");
+                }
+            });
+        });
+    </script>
+}
